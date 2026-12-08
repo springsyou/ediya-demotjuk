@@ -100,8 +100,8 @@
     .item-row + .item-row { border-top: 1px dashed #f1f3f5; }
     .item-info { display: flex; align-items: center; gap: 10px; min-width: 0; flex: 1; cursor: pointer; }
     .item-thumb {
-      width: 42px; height: 42px; border-radius: 8px; object-fit: cover;
-      border: 1px solid var(--border); flex-shrink: 0; cursor: zoom-in;
+      width: 48px; height: 48px; border-radius: 8px; object-fit: contain;
+      background: #fafafa; border: 1px solid var(--border); flex-shrink: 0; cursor: zoom-in;
     }
     .check-btn {
       width: 22px; height: 22px; border-radius: 6px; border: 1.8px solid #d1d5db;
@@ -392,11 +392,12 @@
             </div>
             ${OPEN_ITEMS.map(it => {
               const q = mState[it.id] || 0;
+              const cropImg = `images/crops/${it.id}_${m.id}.png`;
               return `
                 <div class="item-row">
                   <div class="item-info" onclick="setOpenQty('${m.id}','${it.id}', ${q > 0 ? 0 : 1})">
                     <div class="check-btn ${q > 0 ? 'checked' : ''}">${q > 0 ? '✓' : ''}</div>
-                    <img class="item-thumb" src="${it.img}" alt="${it.name}" onclick="event.stopPropagation(); openModal('${it.img}')" />
+                    <img class="item-thumb" src="${cropImg}" alt="${m.name} ${it.name}" onclick="event.stopPropagation(); openModal('${cropImg}')" />
                     <div>
                       <div class="item-title">${it.name}</div>
                       <div class="item-price">¥${fmt(it.price)} · 약 ${fmt(yenToKrw(it.price))}원</div>
